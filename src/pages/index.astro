@@ -137,13 +137,12 @@ const schema = [
         <p class="eyebrow">Audio post for YouTube shows</p>
         <h1>I edit and mix audio for <em>YouTube shows.</em></h1>
         <p class="lede">
-          I'm Garrett Spach. Right now I'm doing all of the post audio on Subjects, Noel Miller's new series: dialogue
-          editing, the mix, and the sound design that ties it together. If you're making a show and want it to sound
-          finished, send me a message.
+          I'm Garrett Spach. I handle post audio for YouTube series: dialogue editing and repair, the final mix, and the
+          sound design that ties it together. If you're making a show and want it to sound finished, send me a message.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="/contact/">Get a quote</a>
-          <a class="btn btn--ghost" href="/work/subjects/">Hear Subjects</a>
+          <a class="btn btn--ghost" href="/work/">See my work</a>
         </div>
         <dl class="stats">
           {
@@ -225,10 +224,11 @@ const schema = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
-        <h2>Straight from your editor's AAF.</h2>
+        <h2>AAF preferred. Whatever you have works.</h2>
         <p class="lede">
-          I work from the AAF your editor already exports, so the audio fits back into the timeline without re-syncing
-          or extra exports.
+          An AAF from your editor is the easiest for everyone: the audio drops back into the timeline without
+          re-syncing or extra exports. Stems, separate WAV files or one mixed file work too. Send what you have and I
+          will help you sort out the rest.
         </p>
       </div>
       <ProcessSteps />
@@ -303,9 +303,6 @@ const schema = [
         <p class="muted">
           That mix of backgrounds is why the dialogue comes out clean and the music and effects land where they should.
         </p>
-        <ul class="tag-list">
-          {tools.map((t) => <li class="tag">{t}</li>)}
-        </ul>
         <a class="arrow-link" href="/about/">More about me</a>
       </div>
     </div>
@@ -380,7 +377,7 @@ const schema = [
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, auto);
+    grid-auto-flow: column;
     justify-content: start;
     gap: 1rem clamp(1.25rem, 4vw, 2.75rem);
     margin: 1rem 0 0;

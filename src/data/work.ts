@@ -41,6 +41,7 @@ export const work: CaseStudy[] = [
     ],
     tags: ['Multi-lav', 'De-reverb', 'Sound design', 'Mix to picture'],
     videos: [
+      { id: '7it_Nf4ZOjU', title: 'I recreated Love Island with Magic The Gathering' },
       { id: 'dwQJQjxs_8s', title: '4 Astrologers VS Real Murder Cases' },
       { id: 'XwJHpMdrxEQ', title: 'I Tested Gen Z’s Basic Computer Skills' },
     ],

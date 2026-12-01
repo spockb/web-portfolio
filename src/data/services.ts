@@ -28,16 +28,16 @@ export const services: Service[] = [
     kind: 'format',
     name: 'YouTube show audio post',
     short:
-      'Dialogue editing, repair and the final mix for multi-mic YouTube shows, worked straight from your editor’s AAF and delivered to YouTube loudness.',
+      'Dialogue editing, repair and the final mix for multi-mic YouTube shows, worked from your editor’s AAF or stems and delivered to YouTube loudness.',
     metaTitle: 'YouTube Show Dialogue Editing & Mixing',
     metaDescription:
-      'Audio post for YouTube series: multi-lav dialogue editing and repair, final mix to picture at YouTube loudness, worked straight from your editor’s AAF.',
+      'Audio post for YouTube series: multi-lav dialogue editing and repair, final mix to picture at YouTube loudness. AAF preferred, stems welcome.',
     h1: 'Audio post for YouTube shows',
     intro:
-      'Your editor cuts the picture. I take the AAF and make the show sound finished: every voice clear, the room under control, your music and effects sitting where they should, and a mix that holds up on phones, TVs and headphones. It goes back into the timeline without re-syncing.',
+      'Your editor cuts the picture. I take the AAF, or the stems, and make the show sound finished: every voice clear, the room under control, your music and effects sitting where they should, and a mix that holds up on phones, TVs and headphones. It goes back into the timeline in sync.',
     quotedPer: 'Quoted per episode or per season',
     includes: [
-      'Worked straight from your editor’s AAF, with no re-syncing or extra exports',
+      'Worked from your editor’s AAF for the easiest handoff, or from stems and separate files',
       'Dialogue editing by hand, so only the right mics are open',
       'Repair on every mic: noise, clipping, wind and bad rooms',
       'Mismatched mics and levels matched between speakers and scenes',
@@ -71,7 +71,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'What should my editor send?',
-        a: 'An AAF from Premiere, Resolve or whatever your editor cuts in, with each mic on its own track and handles on the clips, plus a reference video with burned-in timecode. I work straight from that, so the mix drops back into the timeline in sync. If an AAF is not possible, separate WAV files per mic and a reference video work too.',
+        a: 'An AAF from Premiere, Resolve or whatever your editor cuts in, with each mic on its own track and handles on the clips, plus a reference video with burned-in timecode. I work straight from that, so the mix drops back into the timeline in sync. If an AAF is not possible, stems or separate WAV files per mic and a reference video work too. Send what you have and I will tell you the best way forward.',
       },
       {
         q: 'Can you add music and sound effects, or only mix what is there?',
@@ -142,7 +142,7 @@ export const services: Service[] = [
       },
       {
         q: 'Can you handle a video podcast?',
-        a: 'Yes. I work from your editor’s AAF and deliver audio that lines up with your timeline, with a separate master for audio platforms if you publish in both places.',
+        a: 'Yes. I prefer to work from your editor’s AAF, and stems or separate files work too. I deliver audio that lines up with your timeline, with a separate master for audio platforms if you publish in both places.',
       },
       {
         q: 'What format should I send?',
@@ -150,7 +150,7 @@ export const services: Service[] = [
       },
       {
         q: 'Do you offer monthly rates?',
-        a: 'Yes. Shows that commit to four or more episodes a month get a lower per-episode rate and a fixed delivery day.',
+        a: 'Yes. Any recurring show gets a lower per-episode rate than one-off episodes, and a fixed delivery day.',
       },
     ],
     work: ['tmg-studios'],
@@ -166,14 +166,14 @@ export const services: Service[] = [
       'Remote audio post for commercials, branded content and short films: dialogue editing and repair, sound design, original music and a final mix to spec.',
     h1: 'Audio post for commercials, branded content and short films',
     intro:
-      'The same post audio I do for shows, on shorter and tighter projects: clean dialogue, sound design that carries the cut, music where it helps, and a final mix delivered to the spec your platform or client gives you. I work from your editor’s AAF, so it drops straight back into the timeline.',
+      'The same post audio I do for shows, on shorter and tighter projects: clean dialogue, sound design that carries the cut, music where it helps, and a final mix delivered to the spec your platform or client gives you. I prefer working from your editor’s AAF so it drops straight back into the timeline, and stems or separate files work too.',
     quotedPer: 'Quoted per project',
     includes: [
       'Dialogue editing and repair on every mic',
       'Sound design, ambience and transitions built to picture',
       'Original music when the project needs it, or your licensed tracks mixed under the dialogue',
       'Final mix to the loudness and file spec you are given',
-      'Worked from your editor’s AAF and delivered back in sync',
+      'Worked from your editor’s AAF or stems and delivered back in sync',
       'Stems and alternate versions on request',
     ],
     problems: [
@@ -205,7 +205,7 @@ export const services: Service[] = [
       },
       {
         q: 'What should my editor send?',
-        a: 'An AAF with each mic on its own track and handles on the clips, a reference video with burned-in timecode, and the delivery spec if you have one.',
+        a: 'An AAF with each mic on its own track and handles on the clips, a reference video with burned-in timecode, and the delivery spec if you have one. If an AAF is not possible, stems or separate WAV files work too.',
       },
       {
         q: 'Can you mix cutdowns and alternate versions?',
@@ -344,7 +344,7 @@ export const services: Service[] = [
       },
       {
         q: 'What should my editor send?',
-        a: 'An AAF of the locked cut with each mic, music track and effect on its own track, plus a reference video. I mix from that and send back audio that lines up with the timeline.',
+        a: 'An AAF of the locked cut with each mic, music track and effect on its own track, plus a reference video. I mix from that and send back audio that lines up with the timeline. Stems or separate files work too.',
       },
       {
         q: 'My recording has real problems. Is this the right service?',

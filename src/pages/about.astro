@@ -103,14 +103,16 @@ const schema = [
           someone talking.
         </p>
         <p>
-          Put together, it means you can hand me an AAF with noisy dialogue and no sound design, and get back a show that
+          Put together, it means you can hand me an edit with noisy dialogue and no sound design, and get back a show that
           sounds finished.
         </p>
         <h2>How I work</h2>
         <p>
           Remotely, on a flat quote per episode or per season, with delivery scheduled around your edit and release
-          date. I work straight from your editor's AAF, so the audio fits into the timeline without re-syncing or extra
-          exports. I will always tell you honestly what can and cannot be fixed before you spend anything.
+          date. I prefer working from your editor's AAF, because the audio fits back into the timeline without
+          re-syncing or extra exports, but stems or separate files work too. If something came back from the shoot in
+          rough shape, I will help you work out the best way through it, and I will always tell you honestly what can
+          and cannot be fixed before you spend anything.
         </p>
         <p>
           Shows are most of what I do. I also take on commercials, branded content, short films and podcasts.
@@ -125,12 +127,6 @@ const schema = [
             widths={[480, 800, 1280]}
             sizes="(min-width: 56rem) 28rem, 92vw"
           />
-        </div>
-        <div class="card tools">
-          <h2 class="tools__label mono muted">Tools</h2>
-          <ul class="tag-list">
-            {tools.map((t) => <li class="tag">{t}</li>)}
-          </ul>
         </div>
       </aside>
     </div>
@@ -198,20 +194,6 @@ const schema = [
     overflow: hidden;
     border-radius: var(--radius);
     border: 1px solid var(--line);
-  }
-
-  .tools {
-    padding: 1.5rem;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .tools__label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
 
   .timeline {

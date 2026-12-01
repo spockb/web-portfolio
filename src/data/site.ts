@@ -11,7 +11,7 @@ export const site = {
   location: 'Remote, United States',
   tagline: 'Dialogue editing, mixing and sound design for YouTube shows',
   description:
-    'Remote audio post for YouTube shows: dialogue editing and repair, final mix and sound design, straight from your editor’s AAF. 250+ episodes, 200M+ views.',
+    'Remote audio post for YouTube shows: dialogue editing and repair, final mix and sound design. AAF preferred, stems welcome. 250+ episodes, 200M+ views.',
   // No fixed turnaround is promised. Delivery is scheduled per show.
   schedule: 'Delivery is scheduled around your edit and release date, with rush available.',
   revisions:
@@ -21,7 +21,6 @@ export const site = {
 export const stats = [
   { value: '250+', label: 'episodes engineered' },
   { value: '200M+', label: 'views and downloads' },
-  { value: 'Since 2018', label: 'with Noel Miller and TMG Studios' },
 ];
 
 export const nav = [
@@ -35,8 +34,8 @@ export const tools = ['Pro Tools', 'iZotope RX', 'Ableton Live', 'Reaper', 'Adob
 
 export const process = [
   {
-    title: 'Send the AAF',
-    body: 'Your editor exports an AAF and a reference video from Premiere, Resolve or whatever they cut in. For a quote, a sample episode or a single scene is enough.',
+    title: 'Send what you have',
+    body: 'An AAF and a reference video from your editor is ideal. Stems, separate WAV files or one mixed file work too. For a quote, a sample episode or a single scene is enough.',
   },
   {
     title: 'Get a flat quote',
@@ -103,8 +102,8 @@ export const homeFaqs = [
     a: 'Mostly YouTube shows and series: I am currently doing all of the post audio on Subjects, Noel Miller’s new series. I also take on commercials, branded content, short films and podcasts.',
   },
   {
-    q: 'What does my editor need to send?',
-    a: 'An AAF from Premiere, Resolve or whatever they cut in, with each mic on its own track, plus a reference video. I work straight from it, so the audio fits back into the timeline without re-syncing or extra exports. If an AAF is not possible, separate WAV files per mic work too.',
+    q: 'What files do you need?',
+    a: 'An AAF from Premiere, Resolve or whatever your editor cuts in, plus a reference video, is the easiest for everyone: I work straight from it and the audio fits back into the timeline without re-syncing or extra exports. If that is not possible, stems, separate WAV files per mic or even one mixed file work. Send what you have and I will tell you the best way forward.',
   },
   {
     q: 'Do you edit the content, or only the audio?',
@@ -124,7 +123,7 @@ export const homeFaqs = [
   },
   {
     q: 'How does pricing work?',
-    a: 'You get a flat quote per episode or for the season, based on runtime, number of mics and the condition of the recording. Ongoing shows get a lower per-episode rate. There is no hourly billing.',
+    a: 'You get a flat quote per episode or for the season, based on runtime, number of mics and the condition of the recording. Recurring work gets a lower per-episode rate than one-off projects. There is no hourly billing.',
   },
   {
     q: 'Do you work remotely?',
