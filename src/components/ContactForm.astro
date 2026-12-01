@@ -1,0 +1,143 @@
+---
+// Netlify Forms picks this up at deploy time from the data-netlify attribute.
+// Submissions appear in the Netlify dashboard; add an email notification there.
+// The Netlify form is still named "quote" so existing notification settings keep working.
+// Kept short on purpose: technical details (mics, runtime, AAF or stems) are asked in the reply.
+
+const projectTypes = [
+  'YouTube show or series',
+  'Podcast (audio or video)',
+  'Commercial or branded content',
+  'Short film',
+  'Something else',
+];
+---
+
+<form class="form" name="quote" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-site">
+  <input type="hidden" name="form-name" value="quote" />
+  <p class="hp" aria-hidden="true">
+    <label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="row">
+    <div class="field">
+      <label for="c-name">Name</label>
+      <input id="c-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for="c-email">Email</label>
+      <input id="c-email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="c-type">What are you working on?</label>
+      <select id="c-type" name="project-type" required>
+        <option value="" disabled selected>Choose one</option>
+        {projectTypes.map((t) => <option>{t}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <!-- Plain text, not type="url", so links pasted without https:// are accepted. -->
+      <label for="c-link">Link to the show or a clip <span class="opt">optional</span></label>
+      <input id="c-link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="YouTube, Frame.io, Dropbox" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="c-message">Tell me about it</label>
+    <textarea
+      id="c-message"
+      name="message"
+      rows="6"
+      required
+      placeholder="What the show is, how often it comes out, and anything going wrong with the audio. A few lines is plenty."
+    ></textarea>
+  </div>
+
+  <div class="form__foot">
+    <button class="btn btn--primary" type="submit">Send message</button>
+    <p class="muted">I reply within one business day.</p>
+  </div>
+</form>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .row {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .field {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .opt {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    margin-left: 0.25rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .form__foot p {
+    font-size: 0.9375rem;
+  }
+</style>

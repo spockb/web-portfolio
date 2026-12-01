@@ -37,7 +37,7 @@ export const GET: APIRoute = () => {
     '',
     `- [Pricing](${site.url}/pricing/): how quotes work and what affects the price`,
     `- [About](${site.url}/about/): background and experience`,
-    `- [Get a quote](${site.url}/contact/): quote request form. Email: ${site.email}`,
+    `- [Get in touch](${site.url}/contact/): contact form. Email: ${site.email}`,
     '',
   ];
 

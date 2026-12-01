@@ -119,7 +119,7 @@ export const homeFaqs = [
   },
   {
     q: 'How fast is the turnaround?',
-    a: 'Fast, and scheduled around your edit and release date. For a weekly show we agree a delivery day. Rush is available when the schedule allows, so mention your deadline in the quote form.',
+    a: 'Fast, and scheduled around your edit and release date. For a weekly show we agree a delivery day. Rush is available when the schedule allows, so mention your deadline when you get in touch.',
   },
   {
     q: 'How does pricing work?',

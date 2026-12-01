@@ -9,7 +9,7 @@ interface Props {
 
 const {
   heading = "Let's make your show sound finished.",
-  body = 'Tell me about the show and share a cut or a clip. I will reply with what I hear and a flat quote, per episode or for the season.',
+  body = 'Tell me about the show and share a cut or a clip. I will reply with what I hear and how I would approach it.',
 } = Astro.props;
 ---
 
@@ -20,7 +20,7 @@ const {
         <h2>{heading}</h2>
         <p class="lede">{body}</p>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="/contact/">Get a quote</a>
+          <a class="btn btn--primary" href="/contact/">Get in touch</a>
           <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email me</a>
         </div>
       </div>

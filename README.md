@@ -35,7 +35,7 @@ dashed outline, and are left out of production builds. To publish them:
 
 ## Forms
 
-The quote form on `/contact/` uses Netlify Forms. After the first deploy, turn on email notifications for the
+The contact form on `/contact/` (`src/components/ContactForm.astro`) uses Netlify Forms. After the first deploy, turn on email notifications for the
 `quote` form in the Netlify dashboard.
 
 `intake/` holds the asset checklist and original files. It is not part of the built site.

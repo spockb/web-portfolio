@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
 
 const schema = [
@@ -14,18 +14,18 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Get a Quote for Audio Post"
-  description="Request a flat quote for audio post on your YouTube show, podcast, commercial or short film. Share a cut or a clip and get a reply within one business day."
+  title="Get in Touch About Audio Post"
+  description="Tell me about your YouTube show, podcast, commercial or short film. Share a link or a clip and get a reply within one business day."
   crumbs={[{ name: 'Contact', href: '/contact/' }]}
   schema={schema}
 >
   <section class="page-hero">
     <div class="container page-hero__inner">
-      <p class="eyebrow">Get a quote</p>
-      <h1>Tell me about the project.</h1>
+      <p class="eyebrow">Get in touch</p>
+      <h1>Tell me about your show.</h1>
       <p class="lede">
-        A few details let me give you a real price instead of a range. If you can share a cut or a clip, I will listen
-        for free and tell you what I hear.
+        A few lines is enough to start. If you can share a link to the show or a clip, I will listen for free and tell
+        you what I hear.
       </p>
     </div>
   </section>
@@ -33,16 +33,19 @@ const schema = [
   <section class="section">
     <div class="container layout">
       <div class="card form-card">
-        <QuoteForm />
+        <ContactForm />
       </div>
 
       <aside class="aside">
         <div class="aside__block">
           <h2>What happens next</h2>
           <ol class="next">
-            <li>I read your request and listen to any sample you send.</li>
-            <li>You get a flat quote, per episode or for the season, by email.</li>
-            <li>Your editor sends the AAF, stems or whatever you have, and we agree delivery dates around your edit and release schedule.</li>
+            <li>I read your message and listen to anything you share.</li>
+            <li>
+              I reply within one business day, usually with a few questions about the show, or a time for a quick call if
+              it is an ongoing series.
+            </li>
+            <li>You get a flat quote, per episode, per season or per project.</li>
           </ol>
         </div>
         <div class="aside__block">
