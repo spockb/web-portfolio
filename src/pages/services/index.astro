@@ -23,7 +23,7 @@ const schema = [
 
 <BaseLayout
   title="Audio Post-Production Services"
-  description="Remote audio services for anything with a voice in it: audio repair and noise removal, audio editing, mixing and mastering, sound design and original music."
+  description="Remote audio post for YouTube shows: dialogue editing and repair, final mix and mastering, sound design and original music. Also commercials, short films and podcasts."
   crumbs={[{ name: 'Services', href: '/services/' }]}
   schema={schema}
 >
@@ -32,17 +32,20 @@ const schema = [
       <p class="eyebrow">Services</p>
       <h1>Audio post-production services</h1>
       <p class="lede">
-        Repair, editing, mixing and music for any recording built around a voice, on one file or every week. All remote, all at
-        a flat price agreed before I start, with a typical turnaround of {site.turnaround}.
+        Dialogue editing, the mix and sound design for YouTube shows, plus commercials, branded content, short films and
+        podcasts. All remote, worked straight from your editor's AAF, at a flat price agreed before I start.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2 class="visually-hidden">Services by type of work</h2>
+      <div class="section-head">
+        <p class="eyebrow">By type of project</p>
+        <h2>What are you making?</h2>
+      </div>
       <div class="grid">
-        {jobs.map((s, i) => <ServiceCard service={s} index={i} />)}
+        {formats.map((s, i) => <ServiceCard service={s} index={i} />)}
       </div>
     </div>
   </section>
@@ -50,12 +53,15 @@ const schema = [
   <section class="section section--raised">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">By type of project</p>
-        <h2>What are you making?</h2>
-        <p class="lede">The same services, put together for the kind of project you have.</p>
+        <p class="eyebrow">By the work</p>
+        <h2>What I do for a show.</h2>
+        <p class="lede">
+          The episode mix includes the music and effects your editor has placed. Sound design and original music are
+          quoted separately.
+        </p>
       </div>
       <div class="grid">
-        {formats.map((s, i) => <ServiceCard service={s} index={i} />)}
+        {jobs.map((s, i) => <ServiceCard service={s} index={i} />)}
       </div>
     </div>
   </section>
@@ -64,7 +70,7 @@ const schema = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">How it works</p>
-        <h2>From raw files to a finished mix.</h2>
+        <h2>From the AAF to a finished mix.</h2>
       </div>
       <ProcessSteps />
     </div>

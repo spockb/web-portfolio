@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Waveform from '../components/Waveform.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import WorkCard from '../components/WorkCard.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Testimonials from '../components/Testimonials.astro';
@@ -12,52 +11,55 @@ import CtaBand from '../components/CtaBand.astro';
 import headshot from '../assets/garrett-spach.jpg';
 import studio from '../assets/garrett-spach-studio.jpg';
 import { site, stats, homeFaqs, tools } from '../data/site';
-import { services, jobs } from '../data/services';
+import { services, formats } from '../data/services';
 import { work } from '../data/work';
 
 const featured = work.filter((w) => w.featured);
 
-const audiences = [
+// What I do for a show, in the order a show goes through post.
+const showWork = [
   {
-    title: 'YouTube shows and video series',
-    body: 'Multi-mic shoots mixed to picture, with music and effects.',
-    href: '/services/youtube-show-audio-post/',
+    title: 'Dialogue editing and repair',
+    body: 'Noise, clipping, wind, bad rooms and mismatched mics, cleaned up mic by mic so every voice is clear.',
+    href: '/services/dialogue-editing-repair/',
   },
   {
-    title: 'Podcasts',
-    body: 'Audio and video podcasts, one episode or every week.',
-    href: '/services/podcast-editing-mixing/',
+    title: 'Final mix',
+    body: 'Voices, music and effects balanced to picture and delivered to YouTube and streaming loudness specs.',
+    href: '/services/mixing-mastering/',
   },
   {
-    title: 'Guided meditations and narration',
-    body: 'Meditations, courses, audiobooks and voiceover.',
-    href: '/services/guided-meditation-narration/',
+    title: 'Sound design, transitions and stingers',
+    body: 'The sounds that tie an episode together and make the show recognizable.',
+    href: '/services/sound-design-music/',
   },
   {
-    title: 'One-off recordings',
-    body: 'A pitch video, an interview, a talk. One file is fine.',
-    href: '/services/audio-repair/',
+    title: 'Original music cues and themes',
+    body: 'A theme and cues written for your show instead of the same stock tracks as everyone else.',
+    href: '/services/sound-design-music/',
   },
 ];
 
 const problems = [
   {
-    title: 'Wind and outdoor noise',
-    body: 'Gusts across the mic, traffic, engines. I pull the voice out and keep it sounding like a person.',
+    title: 'Wind and background noise',
+    body: 'Gusts across a lav, traffic, engines, air conditioning. I pull the voice out and keep it sounding like a person.',
   },
   {
-    title: 'Echoey rooms',
-    body: 'Warehouses, bare offices, kitchens. De-reverb takes the room off the voice without thinning it.',
+    title: 'Bad rooms',
+    body: 'Warehouses, big sets, bare offices. De-reverb takes the room off the voice without thinning it.',
   },
   {
-    title: 'Hiss, hum and background noise',
-    body: 'Air conditioning, computer fans, a buzz on the line. Gone, including in the quiet parts where it shows most.',
+    title: 'Clipping',
+    body: 'Someone laughed into the lav and the recorder ran out of headroom. Clipped peaks get rebuilt so the line is usable.',
   },
   {
-    title: 'Levels all over the place',
-    body: 'One person whispers, another shouts. Every voice ends up at the same comfortable volume.',
+    title: 'Mismatched mics',
+    body: 'A lav on one guest, a camera mic on another. Every voice ends up sounding like part of the same show.',
   },
 ];
+
+const alsoFormats = formats.filter((s) => s.slug !== 'youtube-show-audio-post');
 
 const schema = [
   {
@@ -69,7 +71,6 @@ const schema = [
     description: site.description,
     email: site.email,
     image: `${site.url}/og.png`,
-    priceRange: '$$',
     areaServed: [
       { '@type': 'Country', name: 'United States' },
       { '@type': 'Place', name: 'Worldwide (remote)' },
@@ -78,13 +79,13 @@ const schema = [
     sameAs: [site.linkedin],
     knowsAbout: [
       'Audio post-production',
+      'YouTube show audio',
       'Dialogue editing',
-      'Audio editing',
-      'Podcast mixing',
       'Audio repair',
-      'Noise reduction',
-      'Sound design',
+      'Audio mixing',
       'Audio mastering',
+      'Sound design',
+      'Music composition',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -125,7 +126,7 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Remote Audio Editing, Mixing & Repair | Garrett Spach"
+  title="Audio Post for YouTube Shows | Garrett Spach"
   rawTitle
   description={site.description}
   schema={schema}
@@ -133,15 +134,16 @@ const schema = [
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__text">
-        <p class="eyebrow">Remote audio editing, repair and mixing</p>
-        <h1>Clean, finished audio for anything <em>with a voice in it.</em></h1>
+        <p class="eyebrow">Audio post for YouTube shows</p>
+        <h1>I edit and mix audio for <em>YouTube shows.</em></h1>
         <p class="lede">
-          I'm Garrett Spach. I repair, edit, mix and master spoken audio for YouTube shows, podcasts, guided meditations,
-          courses and one-off videos. Send me the recording, however rough, and get back something ready to publish.
+          I'm Garrett Spach. Right now I'm doing all of the post audio on Subjects, Noel Miller's new series: dialogue
+          editing, the mix, and the sound design that ties it together. If you're making a show and want it to sound
+          finished, send me a message.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="/contact/">Get a quote</a>
-          <a class="btn btn--ghost" href="/work/">See the work</a>
+          <a class="btn btn--ghost" href="/work/subjects/">Hear Subjects</a>
         </div>
         <dl class="stats">
           {
@@ -177,13 +179,13 @@ const schema = [
     <div class="container credits__inner">
       <p class="mono muted">Credits include</p>
       <ul class="credits__list">
-        <li>TMG Studios</li>
-        <li>Noel Miller</li>
         <li>Subjects</li>
+        <li>Noel Miller</li>
+        <li>TMG Studios</li>
         <li>Hot Laps</li>
         <li>TMG Podcast</li>
-        <li>Brooke and Connor Make A Podcast</li>
         <li>Company Lot</li>
+        <li>Brooke and Connor Make A Podcast</li>
       </ul>
     </div>
   </section>
@@ -191,11 +193,69 @@ const schema = [
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">What I fix</p>
-        <h2>The recording is done. The audio has problems.</h2>
+        <p class="eyebrow">What I do for a show</p>
+        <h2>All of the post audio, from one person.</h2>
         <p class="lede">
-          Recording it again is rarely an option. These are the problems people bring me most, and most of them can be
-          fixed.
+          Dialogue, the mix, sound design and music from the same engineer, so nothing gets lost between handoffs.
+        </p>
+      </div>
+      <ol class="show-work">
+        {
+          showWork.map((item, i) => (
+            <li>
+              <a class="show-item card" href={item.href}>
+                <span class="show-item__num mono" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3>{item.title}</h3>
+                <p class="muted">{item.body}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="show-note muted">
+        The episode mix includes the music and effects your editor has placed. Sound design and original music are
+        quoted separately.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--raised">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Straight from your editor's AAF.</h2>
+        <p class="lede">
+          I work from the AAF your editor already exports, so the audio fits back into the timeline without re-syncing
+          or extra exports.
+        </p>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Shows with millions of views, and difficult audio.</h2>
+      </div>
+      <div class="work-grid">
+        {featured.map((w) => <WorkCard item={w} />)}
+      </div>
+      <p class="more"><a class="arrow-link" href="/work/">All case studies</a></p>
+    </div>
+  </section>
+
+  <section class="section section--raised">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dialogue repair</p>
+        <h2>When a recording comes back broken.</h2>
+        <p class="lede">
+          I've worked with TMG Studios since 2018, and they still call me when a recording comes back broken. These are
+          the problems I fix most.
         </p>
       </div>
       <ul class="problems">
@@ -210,7 +270,7 @@ const schema = [
       </ul>
       <div class="clip-check card">
         <div>
-          <h3>Not sure it can be saved? Send me a clip.</h3>
+          <h3>Not sure a scene can be saved? Send me a clip.</h3>
           <p class="muted">I will listen for free and tell you honestly what is fixable and what it would cost.</p>
         </div>
         <a class="btn btn--primary" href="/contact/">Send a clip</a>
@@ -218,71 +278,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="section section--raised">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Services</p>
-        <h2>One person for the whole soundtrack.</h2>
-        <p class="lede">
-          Repair, editing, mixing, sound design and music from the same engineer, so nothing gets lost between
-          handoffs.
-        </p>
-      </div>
-      <div class="services-grid">
-        {jobs.map((s, i) => <ServiceCard service={s} index={i} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Who I work with</p>
-        <h2>If someone is talking in it, I can help.</h2>
-        <p class="lede">
-          Most of my credits are shows and podcasts. The same repair and mixing work applies to any recording built
-          around a voice.
-        </p>
-      </div>
-      <ul class="audiences">
-        {
-          audiences.map((a) => (
-            <li>
-              <a class="audience" href={a.href}>
-                <h3>{a.title}</h3>
-                <p class="muted">{a.body}</p>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--raised">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2>Shows with millions of views, and difficult audio.</h2>
-      </div>
-      <div class="work-grid">
-        {featured.map((w) => <WorkCard item={w} />)}
-      </div>
-      <p class="more"><a class="arrow-link" href="/work/">All case studies</a></p>
-    </div>
-  </section>
-
   <BeforeAfter />
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Simple, whatever you are making.</h2>
-      </div>
-      <ProcessSteps />
-    </div>
-  </section>
 
   <Testimonials />
 
@@ -300,8 +296,9 @@ const schema = [
         <p class="eyebrow">About</p>
         <h2>An engineer who is also a producer.</h2>
         <p class="lede">
-          I was the in-house engineer at TMG Studios from 2018 to 2021 and have mixed their shows on contract ever
-          since. Outside of post I produce records, with more than 200 million streams.
+          I've worked with Noel Miller and the TMG Studios team since 2018 and engineered 250+ episodes across the
+          network's shows, which totaled 200M+ views and downloads. Outside of post I produce records, with more than 200
+          million streams.
         </p>
         <p class="muted">
           That mix of backgrounds is why the dialogue comes out clean and the music and effects land where they should.
@@ -315,6 +312,28 @@ const schema = [
   </section>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Beyond YouTube</p>
+        <h2>I also take on other projects.</h2>
+        <p class="lede">Commercials, branded content, short films and podcasts get the same post audio as a show.</p>
+      </div>
+      <ul class="audiences">
+        {
+          alsoFormats.map((s) => (
+            <li>
+              <a class="audience" href={`/services/${s.slug}/`}>
+                <h3>{s.name}</h3>
+                <p class="muted">{s.short}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--raised">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Questions</p>
@@ -526,10 +545,51 @@ const schema = [
     }
   }
 
-  .services-grid {
+  .show-work {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  @media (min-width: 36rem) {
+    .show-work {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .show-work {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .show-item {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    height: 100%;
+    padding: 1.5rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .show-item:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  .show-item__num {
+    color: var(--accent);
+  }
+
+  .show-item p {
+    font-size: 0.975rem;
+  }
+
+  .show-note {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
   }
 
   .work-grid {

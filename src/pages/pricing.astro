@@ -2,13 +2,58 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { jobs, formats } from '../data/services';
 import { site } from '../data/site';
+
+// No public prices. Every job gets a flat quote after Garrett hears the material.
+const ways = [
+  {
+    title: 'Ongoing series',
+    unit: 'Per episode, for the season',
+    body: 'One per-episode price for the whole season, a delivery day you can plan around, and a lower rate than one-off episodes.',
+    includes: [
+      'Dialogue editing and repair on every mic',
+      'Final mix to picture with your music and effects',
+      'Delivery to YouTube and streaming loudness specs',
+      'A set delivery schedule around your release dates',
+    ],
+  },
+  {
+    title: 'Single episode or pilot',
+    unit: 'Per episode',
+    body: 'One episode, a pilot or a special. A good way to try working together before a season.',
+    includes: [
+      'Dialogue editing and repair on every mic',
+      'Final mix to picture with your music and effects',
+      'Delivery to YouTube and streaming loudness specs',
+      'Revisions until you are happy with it',
+    ],
+  },
+  {
+    title: 'Projects and add-ons',
+    unit: 'Per project or package',
+    body: 'Commercials, branded content, short films and podcasts, plus sound design and original music for a show.',
+    includes: [
+      'One flat price for the whole project',
+      'Sound design, transitions and stingers',
+      'Original music cues and themes',
+      'Cutdowns, alternate versions and stems',
+    ],
+  },
+];
+
+const factors = [
+  'Runtime of the episode or project',
+  'Number of microphones',
+  'Recording conditions: wind, echo, clipping, mismatched mics',
+  'How much sound design or music is needed',
+  'Number of episodes or versions',
+  'Turnaround time',
+];
 
 const faqs = [
   {
-    q: 'Why "starting at" and not a fixed price?',
-    a: 'Because a quiet two-mic podcast and a six-lav outdoor shoot are different amounts of work. The starting price covers a straightforward recording. You always get one flat quote before I begin, and it does not change unless the scope does.',
+    q: 'Why are there no prices on the site?',
+    a: 'Because a quiet two-mic sit-down and a six-lav outdoor shoot are different amounts of work. Send me a cut, a sample episode or a clip and I will send one flat price. It does not change unless the scope does.',
   },
   {
     q: 'What makes a project cost more?',
@@ -19,8 +64,12 @@ const faqs = [
     a: 'Yes. Shows that commit to four or more episodes a month get a lower per-episode rate and a fixed delivery schedule.',
   },
   {
-    q: 'Is there a rush fee?',
-    a: `Standard turnaround is ${site.turnaround}. Faster delivery is available when my schedule allows and is quoted as a rush.`,
+    q: 'Are sound design and music included in the episode price?',
+    a: 'The episode mix includes the music and effects your editor has placed, plus light sound effects where the cut needs them. Transitions, stingers, a sound palette for the show and original music are quoted separately.',
+  },
+  {
+    q: 'How fast is the turnaround, and is there a rush fee?',
+    a: `${site.schedule} When an episode needs to come back sooner than we planned, it is quoted as a rush.`,
   },
   {
     q: 'Are revisions included?',
@@ -46,19 +95,22 @@ const schema = [
 ---
 
 <BaseLayout
-  title="Pricing: Audio Editing, Mixing & Mastering"
-  description="Starting prices for audio repair, editing, mixing, mastering and original music. Flat quotes before work starts, with lower rates for ongoing shows."
+  title="Pricing: How Audio Post Is Quoted"
+  description="How audio post for YouTube shows is priced: one flat quote per episode or per season, with lower rates for ongoing series. No hourly billing."
   crumbs={[{ name: 'Pricing', href: '/pricing/' }]}
   schema={schema}
 >
   <section class="page-hero">
     <div class="container page-hero__inner">
       <p class="eyebrow">Pricing</p>
-      <h1>Flat prices, quoted before I start.</h1>
+      <h1>Quoted per episode or per season.</h1>
       <p class="lede">
-        Every recording is different, so these are starting points. Tell me about the project and you will get one
-        fixed price. No hourly billing.
+        Every show is different: runtime, number of mics and how the shoot went all change the work. Send me a cut or a
+        sample episode and you get one flat price before I start. No hourly billing.
       </p>
+      <div class="page-hero__actions">
+        <a class="btn btn--primary" href="/contact/">Get a quote</a>
+      </div>
     </div>
   </section>
 
@@ -66,23 +118,17 @@ const schema = [
     <div class="container">
       <div class="plans">
         {
-          jobs.map((s) => (
+          ways.map((w) => (
             <article class="plan card">
-              <h2>{s.name}</h2>
-              <p class="plan__price">
-                <span class="mono muted">From</span>
-                <strong>${s.priceFrom}</strong>
-                <span class="muted">{s.priceUnit}</span>
-              </p>
+              <h2>{w.title}</h2>
+              <p class="plan__unit mono">{w.unit}</p>
+              <p class="muted">{w.body}</p>
               <ul class="check-list">
-                {s.includes.slice(0, 5).map((i) => (
+                {w.includes.map((i) => (
                   <li>{i}</li>
                 ))}
               </ul>
               <div class="plan__foot">
-                <a class="btn btn--ghost btn--sm" href={`/services/${s.slug}/`}>
-                  Details
-                </a>
                 <a class="btn btn--primary btn--sm" href="/contact/">
                   Get a quote
                 </a>
@@ -92,19 +138,10 @@ const schema = [
         }
       </div>
 
-      <div class="by-type">
-        <h2>By type of project</h2>
+      <div class="factors">
+        <h2>What changes the price</h2>
         <ul>
-          {
-            formats.map((s) => (
-              <li>
-                <a href={`/services/${s.slug}/`}>{s.name}</a>
-                <span class="mono">
-                  From ${s.priceFrom} <span class="muted">{s.priceUnit}</span>
-                </span>
-              </li>
-            ))
-          }
+          {factors.map((f) => <li>{f}</li>)}
         </ul>
       </div>
 
@@ -118,12 +155,12 @@ const schema = [
         <div class="note card">
           <h3>Rush turnaround</h3>
           <p class="muted">
-            Standard delivery is {site.turnaround}. Need it sooner? Put the deadline in the quote form.
+            Delivery is scheduled around your edit and release date. Need it sooner? Put the deadline in the quote form.
           </p>
         </div>
         <div class="note card">
           <h3>Not sure what you need?</h3>
-          <p class="muted">Send a sample. I will tell you what is fixable and what it will cost.</p>
+          <p class="muted">Send a clip. I will tell you what is fixable and what it will cost.</p>
         </div>
       </div>
     </div>
@@ -139,7 +176,7 @@ const schema = [
     </div>
   </section>
 
-  <CtaBand heading="Get a flat quote for your project." />
+  <CtaBand heading="Get a flat quote for your show." />
 </BaseLayout>
 
 <style>
@@ -149,21 +186,21 @@ const schema = [
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
-  .by-type {
+  .factors {
     margin-top: 3rem;
   }
 
-  .by-type h2 {
+  .factors h2 {
     font-size: 1.4rem;
     letter-spacing: -0.02em;
     margin-bottom: 1rem;
   }
 
-  .by-type ul {
+  .factors ul {
     border-top: 1px solid var(--line);
   }
 
-  .by-type li {
+  .factors li {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -171,10 +208,7 @@ const schema = [
     gap: 0.4rem 1.5rem;
     padding-block: 1rem;
     border-bottom: 1px solid var(--line);
-  }
-
-  .by-type a {
-    font-weight: 500;
+    color: var(--text-soft);
   }
 
   .plan {
@@ -189,21 +223,16 @@ const schema = [
     letter-spacing: -0.02em;
   }
 
-  .plan__price {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .plan__unit {
+    margin-top: -0.75rem;
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 0.875rem;
   }
 
-  .plan__price strong {
-    font-family: var(--font-display);
-    font-size: 2.75rem;
-    font-weight: 650;
-    letter-spacing: -0.04em;
-    line-height: 1;
+  .plan > p.muted {
+    font-size: 0.975rem;
   }
 
   .plan .check-list {

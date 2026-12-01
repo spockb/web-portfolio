@@ -13,7 +13,7 @@ Service site for Garrett Spach's remote audio post-production business. Built wi
 Almost all copy lives in three data files:
 
 - `src/data/site.ts`: business details, stats, process steps, testimonials, before/after clips, home FAQs
-- `src/data/services.ts`: the services (`kind: 'job'`) and project-type pages (`kind: 'format'`), including starting prices and FAQs
+- `src/data/services.ts`: the services (`kind: 'job'`) and project-type pages (`kind: 'format'`), including how each is quoted and FAQs
 - `src/data/work.ts`: case studies and their YouTube videos
 
 Adding an entry to `services.ts` or `work.ts` creates its page automatically.

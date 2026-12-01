@@ -9,10 +9,11 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/garrettspach/',
   spotify: 'https://open.spotify.com/artist/45eOANIj1vvkt8olH7Zh71',
   location: 'Remote, United States',
-  tagline: 'Audio editing, repair, mixing and mastering for spoken audio',
+  tagline: 'Dialogue editing, mixing and sound design for YouTube shows',
   description:
-    'Remote audio editing, repair, mixing and mastering for YouTube shows, podcasts, guided meditations and courses. 250+ episodes engineered, 200M+ views.',
-  turnaround: '2–5 business days',
+    'Remote audio post for YouTube shows: dialogue editing and repair, final mix and sound design, straight from your editor’s AAF. 250+ episodes, 200M+ views.',
+  // No fixed turnaround is promised. Delivery is scheduled per show.
+  schedule: 'Delivery is scheduled around your edit and release date, with rush available.',
   revisions:
     'Yes. Send your notes and I will keep revising until you are happy with how it sounds. That covers changes to the work we agreed on. New material or a re-cut of the edit is quoted separately.',
 };
@@ -20,7 +21,7 @@ export const site = {
 export const stats = [
   { value: '250+', label: 'episodes engineered' },
   { value: '200M+', label: 'views and downloads' },
-  { value: '2–5 days', label: 'typical turnaround' },
+  { value: 'Since 2018', label: 'with Noel Miller and TMG Studios' },
 ];
 
 export const nav = [
@@ -34,20 +35,20 @@ export const tools = ['Pro Tools', 'iZotope RX', 'Ableton Live', 'Reaper', 'Adob
 
 export const process = [
   {
-    title: 'Send the files',
-    body: 'Fill in the quote form and share your raw audio or an export from your edit. A short clip and a few notes are enough to start.',
+    title: 'Send the AAF',
+    body: 'Your editor exports an AAF and a reference video from Premiere, Resolve or whatever they cut in. For a quote, a sample episode or a single scene is enough.',
   },
   {
     title: 'Get a flat quote',
-    body: 'I listen, tell you what is fixable, and send one fixed price for the recording, the episode or the series. No hourly surprises.',
+    body: 'I listen, tell you what is fixable, and send one price per episode or for the season. No hourly billing.',
   },
   {
-    title: 'Repair and mix',
-    body: `Cleanup, editing, music and effects where needed, then a master at the right loudness for your platform. Typical turnaround is ${site.turnaround}.`,
+    title: 'Edit, repair and mix',
+    body: 'Dialogue editing and repair on every mic, then the final mix with your music and effects. Delivery is scheduled around your edit and release date.',
   },
   {
-    title: 'Review and deliver',
-    body: 'You get finished files ready to upload or drop into your edit, plus stems if you need them. Send notes and I revise until you are happy with it.',
+    title: 'Back into the timeline',
+    body: 'The mix drops into the edit in sync, at YouTube and streaming loudness, with stems if you need them. Send notes and I revise until you are happy with it.',
   },
 ];
 
@@ -99,30 +100,34 @@ export const beforeAfter = [
 export const homeFaqs = [
   {
     q: 'What kinds of projects do you take?',
-    a: 'Anything built around a voice. Most of my credits are YouTube shows and podcasts, and the same work applies to guided meditations, courses, narration and one-off recordings such as a pitch video or an interview. If you are not sure it fits, ask.',
+    a: 'Mostly YouTube shows and series: I am currently doing all of the post audio on Subjects, Noel Miller’s new series. I also take on commercials, branded content, short films and podcasts.',
+  },
+  {
+    q: 'What does my editor need to send?',
+    a: 'An AAF from Premiere, Resolve or whatever they cut in, with each mic on its own track, plus a reference video. I work straight from it, so the audio fits back into the timeline without re-syncing or extra exports. If an AAF is not possible, separate WAV files per mic work too.',
   },
   {
     q: 'Do you edit the content, or only the audio?',
-    a: 'Only the audio. Audio editing means cleaning up each mic, removing bumps, clicks and noise, and tidying people talking over each other. Choosing what stays in and cutting for length stays with you or your editor.',
-  },
-  {
-    q: 'Do you work remotely?',
-    a: 'Yes, everything is remote. You send files by Dropbox, Google Drive, Frame.io or whatever your team already uses, and I deliver the same way. I am based in the United States and work with clients anywhere.',
-  },
-  {
-    q: 'How fast is the turnaround?',
-    a: `Usually ${site.turnaround} from the day I receive files. Rush jobs are available when the schedule allows, so mention your deadline in the quote form.`,
+    a: 'Only the audio. Dialogue editing means cleaning up each mic, removing bumps, clicks and noise, and tidying people talking over each other. Choosing what stays in and cutting for length stays with you or your editor.',
   },
   {
     q: 'Can you fix audio that was recorded badly?',
-    a: 'Usually, yes. Wind, room echo, mic bleed, hum, clipping and clothing rustle are all things I repair regularly. Send a clip and I will listen for free and tell you honestly what will improve and by how much before you pay for anything.',
+    a: 'Usually, yes. Noise, clipping, wind, bad rooms and mismatched mics are all things I repair regularly. Send a clip and I will listen for free and tell you honestly what will improve before you pay for anything.',
   },
   {
-    q: 'What files do you need?',
-    a: 'Ideally each microphone on its own track, either as separate WAV files or an AAF or OMF export from Premiere, Resolve or Final Cut, plus a reference video. If all you have is one file, I can still work with it.',
+    q: 'Do you do sound design and music?',
+    a: 'Yes. The episode mix includes the music and effects your editor has placed, plus light sound effects where the cut needs them. Transitions, stingers, a sound palette for the show and original music cues and themes are quoted separately.',
+  },
+  {
+    q: 'How fast is the turnaround?',
+    a: 'Fast, and scheduled around your edit and release date. For a weekly show we agree a delivery day. Rush is available when the schedule allows, so mention your deadline in the quote form.',
   },
   {
     q: 'How does pricing work?',
-    a: 'You get a flat price based on length, number of mics and the condition of the recording. Starting prices are on the pricing page, and ongoing shows and series get a lower rate.',
+    a: 'You get a flat quote per episode or for the season, based on runtime, number of mics and the condition of the recording. Ongoing shows get a lower per-episode rate. There is no hourly billing.',
+  },
+  {
+    q: 'Do you work remotely?',
+    a: 'Yes, everything is remote. You send files by Frame.io, Dropbox, Google Drive or whatever your team already uses, and I deliver the same way. I am based in the United States and work with clients anywhere.',
   },
 ];

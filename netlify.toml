@@ -13,6 +13,22 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# Old service URLs from before the YouTube show refocus (December 2026).
+[[redirects]]
+  from = "/services/audio-repair/"
+  to = "/services/dialogue-editing-repair/"
+  status = 301
+
+[[redirects]]
+  from = "/services/audio-editing-mixing-mastering/"
+  to = "/services/mixing-mastering/"
+  status = 301
+
+[[redirects]]
+  from = "/services/guided-meditation-narration/"
+  to = "/services/"
+  status = 301
+
 [[headers]]
   for = "/_astro/*"
   [headers.values]

@@ -13,9 +13,8 @@ export interface Service {
   metaDescription: string;
   h1: string;
   intro: string;
-  // ASSUMPTION: starting prices are suggestions. Confirm before launch.
-  priceFrom: number;
-  priceUnit: string;
+  // No public prices: every job gets a flat quote. This says what the quote covers.
+  quotedPer: string;
   includes: string[];
   problems: { title: string; body: string }[];
   priceFactors: string[];
@@ -29,23 +28,23 @@ export const services: Service[] = [
     kind: 'format',
     name: 'YouTube show audio post',
     short:
-      'Full mix to picture for multi-mic shows: dialogue cleanup, mic-by-mic editing, your music and sound effects balanced, and a master ready for upload.',
-    metaTitle: 'YouTube Show Audio Post & Mixing',
+      'Dialogue editing, repair and the final mix for multi-mic YouTube shows, worked straight from your editor’s AAF and delivered to YouTube loudness.',
+    metaTitle: 'YouTube Show Dialogue Editing & Mixing',
     metaDescription:
-      'Audio post-production for YouTube series and video podcasts. Multi-lav dialogue cleanup, music and SFX mixed to picture. 2–5 day turnaround.',
+      'Audio post for YouTube series: multi-lav dialogue editing and repair, final mix to picture at YouTube loudness, worked straight from your editor’s AAF.',
     h1: 'Audio post for YouTube shows',
     intro:
-      'Your editor cuts the picture. I make it sound like a real production: every voice clear, the room under control, your music and effects sitting where they should, and a master that holds up on phones, TVs and headphones.',
-    priceFrom: 450,
-    priceUnit: 'per episode',
+      'Your editor cuts the picture. I take the AAF and make the show sound finished: every voice clear, the room under control, your music and effects sitting where they should, and a mix that holds up on phones, TVs and headphones. It goes back into the timeline without re-syncing.',
+    quotedPer: 'Quoted per episode or per season',
     includes: [
-      'Dialogue cleanup and noise reduction on every mic',
+      'Worked straight from your editor’s AAF, with no re-syncing or extra exports',
       'Dialogue editing by hand, so only the right mics are open',
-      'Level matching between speakers and scenes',
+      'Repair on every mic: noise, clipping, wind and bad rooms',
+      'Mismatched mics and levels matched between speakers and scenes',
       'The music and sound effects in your edit mixed to picture',
       'Light sound effects added where the cut needs them',
-      'Master at YouTube loudness, checked on small speakers',
-      'Mix file synced to your timeline, stems on request',
+      'Final mix delivered to YouTube and streaming loudness specs, checked on small speakers',
+      'Mix synced to your timeline, stems on request',
     ],
     problems: [
       {
@@ -66,20 +65,25 @@ export const services: Service[] = [
       'Number of microphones',
       'Recording conditions (room, wind, background noise)',
       'How much sound effects work is needed',
+      'Episodes in the season',
       'Turnaround time',
     ],
     faqs: [
       {
         q: 'What should my editor send?',
-        a: 'An AAF or OMF export from Premiere, Resolve or Final Cut with each mic on its own track and handles on the clips, plus a reference video with burned-in timecode. If that is not possible, separate WAV files per mic and a reference video work too.',
+        a: 'An AAF from Premiere, Resolve or whatever your editor cuts in, with each mic on its own track and handles on the clips, plus a reference video with burned-in timecode. I work straight from that, so the mix drops back into the timeline in sync. If an AAF is not possible, separate WAV files per mic and a reference video work too.',
       },
       {
         q: 'Can you add music and sound effects, or only mix what is there?',
-        a: 'The mix covers the music and effects your editor has placed, plus light sound effects where the cut needs them. Original music and scoring are a separate service, quoted on their own, for when you want a sound that belongs to your show.',
+        a: 'The episode mix covers the music and effects your editor has placed, plus light sound effects where the cut needs them. Fuller sound design, such as transitions, stingers and a sound palette for the show, and original music cues and themes are quoted separately.',
       },
       {
-        q: 'What loudness do you master to?',
-        a: 'For YouTube I deliver around -14 LUFS integrated with controlled true peaks, which is what the platform normalizes to. If your show also goes out as an audio podcast I can deliver a second master at podcast loudness.',
+        q: 'What loudness do you deliver to?',
+        a: 'For YouTube I deliver around -14 LUFS integrated with controlled true peaks, which is what the platform normalizes to. If the show also goes out on a streaming service or as an audio podcast, I deliver a separate master to that spec.',
+      },
+      {
+        q: 'How fast is the turnaround?',
+        a: 'It is scheduled around your edit and release date. For a weekly show we agree a delivery day, and rush is available when an episode comes in late.',
       },
       {
         q: 'Do you work with a show every week?',
@@ -100,8 +104,7 @@ export const services: Service[] = [
     h1: 'Podcast audio editing, mixing and mastering',
     intro:
       'I spent three years as the in-house engineer at TMG Studios mixing every show on the network, then kept going as a contractor. Your episode gets the same treatment: clean voices, consistent levels, and a master that meets platform specs every time.',
-    priceFrom: 150,
-    priceUnit: 'per episode',
+    quotedPer: 'Quoted per episode or per month',
     includes: [
       'Audio editing: mic bleed, bumps, coughs and clicks cleaned up',
       'Noise, hum and room cleanup',
@@ -139,7 +142,7 @@ export const services: Service[] = [
       },
       {
         q: 'Can you handle a video podcast?',
-        a: 'Yes. I mix to your video edit and deliver audio that lines up with your timeline, with a separate master for audio platforms if you publish in both places.',
+        a: 'Yes. I work from your editor’s AAF and deliver audio that lines up with your timeline, with a separate master for audio platforms if you publish in both places.',
       },
       {
         q: 'What format should I send?',
@@ -153,26 +156,89 @@ export const services: Service[] = [
     work: ['tmg-studios'],
   },
   {
-    slug: 'audio-repair',
-    kind: 'job',
-    name: 'Audio repair and noise removal',
+    slug: 'commercials-branded-content-short-films',
+    kind: 'format',
+    name: 'Commercials, branded content and short films',
     short:
-      'Rescue for any voice recording with wind, echo, background noise, hum, clipping or rustle, when recording it again is not an option.',
-    metaTitle: 'Audio Repair & Noise Removal Service',
+      'Dialogue editing, repair, sound design, music and a final mix for spots, branded videos and short films, delivered to the spec you are given.',
+    metaTitle: 'Audio Post for Commercials, Branded Content & Short Films',
     metaDescription:
-      'Fix wind noise, echo, background noise, hum and clipping in videos, podcasts, interviews and voice recordings. Send a clip for a free assessment.',
-    h1: 'Audio repair and noise removal',
+      'Remote audio post for commercials, branded content and short films: dialogue editing and repair, sound design, original music and a final mix to spec.',
+    h1: 'Audio post for commercials, branded content and short films',
     intro:
-      'The recording is done and the audio has a problem. It might be an interview, a pitch video, a podcast or a voiceover. Before you scrap it or record again, send me a clip. Most of what sounds ruined can be brought back to clear, natural speech.',
-    priceFrom: 100,
-    priceUnit: 'minimum per project',
+      'The same post audio I do for shows, on shorter and tighter projects: clean dialogue, sound design that carries the cut, music where it helps, and a final mix delivered to the spec your platform or client gives you. I work from your editor’s AAF, so it drops straight back into the timeline.',
+    quotedPer: 'Quoted per project',
     includes: [
+      'Dialogue editing and repair on every mic',
+      'Sound design, ambience and transitions built to picture',
+      'Original music when the project needs it, or your licensed tracks mixed under the dialogue',
+      'Final mix to the loudness and file spec you are given',
+      'Worked from your editor’s AAF and delivered back in sync',
+      'Stems and alternate versions on request',
+    ],
+    problems: [
+      {
+        title: 'Location audio that did not survive the shoot',
+        body: 'Wind, traffic, a noisy venue or a mic that clipped. I repair it so the take you want to use is a take you can use.',
+      },
+      {
+        title: 'A short with no sound world yet',
+        body: 'Picture is locked and all you have is production dialogue. I build the ambiences, effects and transitions that make each scene feel real.',
+      },
+      {
+        title: 'A delivery spec you have not seen before',
+        body: 'Platforms, agencies and festivals each ask for their own loudness and file formats. Send me the spec and I deliver to it.',
+      },
+    ],
+    priceFactors: [
+      'Runtime',
+      'Number of mics and condition of the location audio',
+      'How much sound design is needed',
+      'Whether original music is needed',
+      'Number of versions and cutdowns',
+      'Turnaround time',
+    ],
+    faqs: [
+      {
+        q: 'Do you do the music too?',
+        a: 'Yes. I compose original music, including a score for an original short film for TMG Studios, and I also mix licensed tracks you supply. Usage of original music is agreed up front and written into the quote.',
+      },
+      {
+        q: 'What should my editor send?',
+        a: 'An AAF with each mic on its own track and handles on the clips, a reference video with burned-in timecode, and the delivery spec if you have one.',
+      },
+      {
+        q: 'Can you mix cutdowns and alternate versions?',
+        a: 'Yes. If your editor cuts shorter versions, I mix each one so it sounds finished rather than chopped from the long version. Tell me how many versions you need when you ask for a quote.',
+      },
+      {
+        q: 'Do you work with agencies and production companies?',
+        a: 'Yes. I work remotely with the editor and producer, share files through Frame.io, Dropbox or whatever the team already uses, and deliver on the schedule the job needs.',
+      },
+    ],
+    work: ['company-lot', 'tmg-studios'],
+  },
+  {
+    slug: 'dialogue-editing-repair',
+    kind: 'job',
+    name: 'Dialogue editing and repair',
+    short:
+      'Every mic cleaned and edited by hand: noise, clipping, wind, bad rooms and mismatched mics fixed, so the dialogue is clear before the mix starts.',
+    metaTitle: 'Dialogue Editing & Audio Repair',
+    metaDescription:
+      'Dialogue editing and audio repair for YouTube shows and video: noise, clipping, wind, echo and mismatched mics fixed by hand. Send a clip for a free assessment.',
+    h1: 'Dialogue editing and repair',
+    intro:
+      'Most dialogue problems start on the shoot: wind across a lav, a room that rings, a mic that clipped, two people on mics that sound nothing alike. I clean and edit every mic by hand so the voices are clear and even before the mix starts. I have worked with TMG Studios since 2018, and they still call me when a recording comes back broken.',
+    quotedPer: 'Quoted per episode or per project',
+    includes: [
+      'Dialogue editing by hand: each mic opened and closed through the conversation, overlaps tidied',
+      'Noise, hum and hiss removal',
       'Wind and handling noise removal',
-      'De-reverb for echoey rooms',
-      'Mic bleed and crosstalk cleanup',
-      'Hum, buzz and hiss removal',
+      'De-reverb for bad rooms',
       'Repair of clipped and distorted peaks',
-      'Clothing rustle and lav bump cleanup',
+      'Mismatched mics matched so every speaker sounds like the same show',
+      'Clothing rustle, lav bumps and clicks cleaned up',
       'A free, honest assessment of what is fixable before you commit',
     ],
     problems: [
@@ -181,8 +247,12 @@ export const services: Service[] = [
         body: 'Low rumble and gusts that bury the voice. I separate speech from wind and rebuild what the gusts covered, as on an interview series filmed on a moving go-kart.',
       },
       {
-        title: 'Too much room',
+        title: 'Bad rooms',
         body: 'Reverb makes dialogue tiring to listen to and hard to understand. De-reverb done carefully pulls the voice forward and keeps it human.',
+      },
+      {
+        title: 'Mismatched mics',
+        body: 'A lav on one guest, a camera mic on another, a different room after lunch. I match tone and level so the cut does not jump every time someone new speaks.',
       },
       {
         title: 'One-click AI cleanup made it worse',
@@ -191,11 +261,15 @@ export const services: Service[] = [
     ],
     priceFactors: [
       'Length of the material',
-      'How severe the problem is',
-      'Number of separate mics or files',
+      'How severe the problems are',
+      'Number of mics',
       'Turnaround time',
     ],
     faqs: [
+      {
+        q: 'What is dialogue editing?',
+        a: 'Going through each mic by hand: deciding which mic is open at each moment, removing bumps, clicks and noise, and tidying where people talk over each other. It is audio editing, not story editing. What stays in the cut is your editor’s call.',
+      },
       {
         q: 'Can every recording be saved?',
         a: 'No, and I will tell you when it cannot. Heavy clipping across a whole take or a voice completely buried under music has limits. Send a sample first and I will tell you what to expect.',
@@ -205,39 +279,38 @@ export const services: Service[] = [
         a: 'Mostly iZotope RX and Pro Tools, combined with manual editing. The tools matter less than knowing how far to push them before the voice stops sounding like a person.',
       },
       {
-        q: 'Can you repair a single clip?',
-        a: 'Yes. One-off repairs are welcome, from a single interview answer or a short business video to a full episode. There is a small project minimum.',
+        q: 'Can you repair a single scene?',
+        a: 'Yes. A single scene or interview is welcome, as well as a full episode or season.',
       },
       {
         q: 'How should I send the audio?',
-        a: 'Send the original recording, not an export that has already been processed or compressed. Untouched files give the best results.',
+        a: 'Send the original recordings or an AAF that points to them, not an export that has already been processed or compressed. Untouched files give the best results.',
       },
     ],
     work: ['hot-laps', 'subjects'],
   },
   {
-    slug: 'audio-editing-mixing-mastering',
+    slug: 'mixing-mastering',
     kind: 'job',
-    name: 'Audio editing, mixing and mastering',
+    name: 'Final mix and mastering',
     short:
-      'Mics cleaned up and edited, voices balanced, music in place, and a master at the right loudness for wherever it is going. For one recording or a whole series.',
-    metaTitle: 'Audio Editing, Mixing & Mastering Service',
+      'Voices, music and effects balanced to picture, then delivered to YouTube and streaming loudness specs and synced back into your timeline.',
+    metaTitle: 'Audio Mixing & Mastering for Video',
     metaDescription:
-      'Audio editing, mixing and mastering for podcasts, YouTube shows, meditations, courses and narration. Clean mics, even levels, 2–5 day turnaround.',
-    h1: 'Audio editing, mixing and mastering',
+      'Final mix and mastering for YouTube shows and video: dialogue, music and effects balanced to picture, delivered to YouTube and streaming loudness specs.',
+    h1: 'Final mix and mastering',
     intro:
-      'You have a recording that is basically fine and needs to sound finished. I edit the audio mic by mic, balance every voice, sit the music and effects where they belong, and master it to the loudness your platform expects.',
-    priceFrom: 150,
-    priceUnit: 'per episode or recording',
+      'The dialogue is clean and the edit is locked. The mix is where it starts to sound like a show: every voice at the same comfortable level, music and effects supporting the moment instead of fighting it, and a final master at the loudness YouTube and streaming platforms expect.',
+    quotedPer: 'Quoted per episode or per project',
     includes: [
-      'Audio editing: mics muted when nobody is speaking into them, bumps, coughs and clicks removed, overlaps tidied',
-      'Light cleanup of noise, hum and room sound',
-      'Level matching between speakers and sections',
+      'Level matching between speakers, scenes and segments',
       'EQ and compression tuned to each voice',
       'Removal of clicks, plosives and harsh sibilance',
-      'Music, ambience and effects balanced under the voice',
-      'Master at the loudness your platform expects',
-      'Delivery in the formats you need, ready to upload',
+      'The music and sound effects in your edit balanced under the dialogue',
+      'Light sound effects added where the cut needs them',
+      'Master at YouTube and streaming loudness, checked on phones, earbuds and TV speakers',
+      'Mix delivered in sync with your timeline, stems on request',
+      'A separate podcast master if the show also goes out as audio',
     ],
     problems: [
       {
@@ -245,65 +318,61 @@ export const services: Service[] = [
         body: 'The content is good and the audio gives it away: thin voices, uneven volume, music that is too loud or too quiet. A proper mix makes it sound like it was made on purpose.',
       },
       {
-        title: 'Listeners keep adjusting the volume',
+        title: 'Viewers keep adjusting the volume',
         body: 'Quiet passages, loud laughs, one speaker far from the mic. I even everything out so it plays at one comfortable level from start to finish.',
       },
       {
-        title: 'Different platforms, different requirements',
-        body: 'YouTube, podcast apps and audiobook stores all expect different loudness. I master for where the audio is going so the platform does not turn it down or reject it.',
+        title: 'Different platforms, different specs',
+        body: 'YouTube, streaming services and podcast apps expect different loudness. I deliver to each spec so nothing gets turned down, squashed or rejected.',
       },
     ],
     priceFactors: [
-      'Length of the recording',
+      'Runtime',
       'Number of speakers and mics',
       'Condition of the recording',
-      'How much music and sound design is involved',
-      'How many recordings are in the project',
+      'How many music and effects tracks are in the edit',
+      'Number of episodes',
     ],
     faqs: [
       {
         q: 'What is the difference between editing, mixing and mastering?',
-        a: 'Audio editing is cleaning up the recording itself: deciding which mics are open, cutting out bumps and noises, tidying overlaps. Mixing is balancing the parts: each voice, the music, the effects. Mastering is the final pass so it is the right loudness and sounds good on phones, earbuds, cars and speakers. For spoken audio I do all three as one job.',
+        a: 'Dialogue editing is cleaning up the recording itself: deciding which mics are open, cutting out bumps and noises, tidying overlaps. Mixing is balancing the parts: each voice, the music, the effects. Mastering is the final pass so it is the right loudness and sounds good on phones, earbuds, TVs and speakers. For a show I usually do all three as one job.',
       },
       {
         q: 'Do you edit the content as well?',
         a: 'No. I edit the audio, not the content. Choosing what stays in, cutting for length and removing tangents stays with you or your editor, and I work on the finished cut.',
       },
       {
-        q: 'What kinds of projects do you take?',
-        a: 'Anything built around a voice: podcasts, YouTube shows, guided meditations, online courses, narration, interviews and business videos.',
+        q: 'What should my editor send?',
+        a: 'An AAF of the locked cut with each mic, music track and effect on its own track, plus a reference video. I mix from that and send back audio that lines up with the timeline.',
       },
       {
         q: 'My recording has real problems. Is this the right service?',
-        a: 'If there is heavy wind, echo or background noise, it needs repair before it can be mixed. Send a clip and I will tell you which it is. Repair and mixing can be quoted together as one price.',
-      },
-      {
-        q: 'What should I send?',
-        a: 'The original, unprocessed recordings, with each voice and each piece of music as its own file if you have them that way. A single combined file also works, with less room to adjust the balance.',
+        a: 'If there is heavy wind, echo, clipping or background noise, it needs dialogue repair before it can be mixed. Send a clip and I will tell you which it is. Repair and the mix can be quoted together as one price.',
       },
     ],
-    work: ['tmg-studios', 'subjects'],
+    work: ['subjects', 'tmg-studios'],
   },
   {
     slug: 'sound-design-music',
     kind: 'job',
     name: 'Sound design and original music',
     short:
-      'Themes, intros, stingers, ambiences and effects made for your show, from a producer with 200M+ streams.',
+      'Transitions, stingers, themes and music cues made for your show, from a producer with 200M+ streams.',
     metaTitle: 'Sound Design & Original Music for Shows',
     metaDescription:
-      'Original theme music, intros, stingers and sound design for podcasts, YouTube shows and video, from a producer with 200M+ streams.',
+      'Transitions, stingers, original themes, music cues and sound design for YouTube shows, podcasts, commercials and short films, from a producer with 200M+ streams.',
     h1: 'Sound design and original music',
     intro:
-      'A show people recognize with their eyes closed. I write themes and build sound palettes that fit your identity, so you are not picking through the same stock library as everyone else.',
-    priceFrom: 500,
-    priceUnit: 'per theme or sound package',
+      'A show people recognize with their eyes closed. I build the transitions, stingers and sound palette that tie a show together, and write themes and cues so you are not picking through the same stock library as everyone else.',
+    quotedPer: 'Quoted per package, separate from the mix',
     includes: [
+      'Transitions, stingers and bumpers',
       'Original theme and intro music',
-      'Stingers, transitions and bumpers',
+      'Music cues written for the show',
       'Background ambiences and beds',
       'Custom sound effects',
-      'Scoring to picture for trailers and short films',
+      'Scoring to picture for trailers, spots and short films',
       'Alternate lengths and stems for your editor',
     ],
     problems: [
@@ -322,11 +391,15 @@ export const services: Service[] = [
     ],
     priceFactors: [
       'Number and length of pieces',
-      'Scoring to picture versus standalone themes',
+      'Scoring to picture versus standalone themes and cues',
       'Number of alternate versions and stems',
       'How the music will be used',
     ],
     faqs: [
+      {
+        q: 'Is this part of the episode mix?',
+        a: 'No. The episode mix covers the music and effects your editor places, plus light effects where the cut needs them. A sound design package or original music is quoted on its own, and once it exists your editor can reuse it in every episode.',
+      },
       {
         q: 'Who owns the music?',
         a: 'Usage is agreed up front and written into the quote. For most shows that means a license to use the music across your episodes and promotion without ongoing fees.',
@@ -341,70 +414,6 @@ export const services: Service[] = [
       },
     ],
     work: ['company-lot', 'tmg-studios'],
-  },
-  {
-    slug: 'guided-meditation-narration',
-    kind: 'format',
-    name: 'Guided meditation and narration',
-    short:
-      'Quiet, close, distraction-free voice recordings: meditations, courses, audiobooks and voiceover, cleaned up and mastered.',
-    metaTitle: 'Guided Meditation & Narration Audio Mixing',
-    metaDescription:
-      'Cleanup, mixing and mastering for guided meditations, courses, audiobooks and voiceover. Noise and mouth-click removal, music balanced under the voice.',
-    h1: 'Audio for guided meditations and narration',
-    intro:
-      'When the whole product is one voice in someone\'s headphones, every small flaw is audible: a click, a breath, a hiss in the pauses. I clean up the recording, balance any music or ambience under the voice, and master the full set so every track matches.',
-    priceFrom: 100,
-    priceUnit: 'minimum per project',
-    includes: [
-      'Background noise and hiss removal, including in the silences',
-      'Mouth clicks, plosives and harsh sibilance removed',
-      'Breaths reduced or removed to taste',
-      'A warm, even voice level from start to finish',
-      'Music, ambience or tones balanced under the voice',
-      'Matching loudness across every track in a series',
-      'Masters in the formats your app, course platform or store requires',
-    ],
-    problems: [
-      {
-        title: 'Noise you only notice in the quiet parts',
-        body: 'Meditations and narration have long pauses, and that is where room noise, hiss and computer fans show up. I clean the gaps without making the silence sound cut out.',
-      },
-      {
-        title: 'Clicks, breaths and pops',
-        body: 'A close microphone picks up every mouth sound. I remove them by hand so the voice stays natural and nothing pulls the listener out.',
-      },
-      {
-        title: 'Tracks that do not match each other',
-        body: 'Recorded on different days, a set of tracks ends up at different volumes and tones. I master them as a set so the whole series sounds like one session.',
-      },
-    ],
-    priceFactors: [
-      'Total length of the recordings',
-      'Number of tracks or chapters',
-      'Condition of the recording and the room',
-      'Whether music or ambience needs to be mixed in',
-      'Delivery requirements of your platform',
-    ],
-    faqs: [
-      {
-        q: 'I recorded at home. Can it still sound professional?',
-        a: 'Usually, yes. A decent microphone in a quiet, soft room gives me plenty to work with. Send a short clip and I will tell you what to expect, and what to change before you record the rest.',
-      },
-      {
-        q: 'Can you mix my voice with music or ambient sound?',
-        a: 'Yes. Send the voice and the music as separate files and I will balance them so the voice stays clear and the music supports it. I can also compose original music or ambience for the series.',
-      },
-      {
-        q: 'Can you master to audiobook or app requirements?',
-        a: 'Yes. Tell me where the audio will be published and send their specification if they have one, and I will deliver files that meet it.',
-      },
-      {
-        q: 'How is a series priced?',
-        a: 'By total length and the condition of the recordings, as one flat price for the whole set. Send one track as a sample and I will quote the rest from it.',
-      },
-    ],
-    work: [],
   },
 ];
 

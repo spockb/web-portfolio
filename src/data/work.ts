@@ -24,26 +24,27 @@ export const work: CaseStudy[] = [
     slug: 'subjects',
     title: 'Subjects',
     client: 'Noel Miller',
-    role: 'Dialogue edit, mix and master to picture',
+    role: 'All post audio: dialogue editing, the mix and sound design',
     summary:
-      'A YouTube series that puts four or more people in a room for interviews and activities. Multi-lav mixing in large, lively spaces.',
+      'Noel Miller’s new YouTube series, which puts four or more people in a room for interviews and activities. I handle all of the post audio: dialogue editing, the mix, and the sound design that ties it together.',
     metaDescription:
-      'Case study: audio post for Noel Miller’s YouTube series Subjects. Multi-lav dialogue editing, de-reverb, music and SFX mixing, and mastering to picture.',
+      'Case study: all of the post audio for Noel Miller’s YouTube series Subjects. Multi-lav dialogue editing, de-reverb, sound design, and the final mix to picture.',
     challenge:
       'Every episode has four or more guests on lavalier mics, plus the host, moving through interviews and group exercises. In a large room each mic picks up reverb and everyone else’s voice. In a loud, hectic session people talk over each other at very different volumes.',
     approach: [
       'Dialogue de-reverb to take the size of the room off each voice without thinning it out.',
       'Mic-by-mic editing by hand: opening and closing each lav through the conversation, and knowing when to leave a second mic open so reactions and overlaps still feel natural. Automatic mixers can do this, but they often miss words and sound unnatural.',
       'Level matching across very different voices so nobody jumps out or disappears.',
-      'Mixing the music and sound effects from the edit, adding more where the cut needs it.',
-      'Mastering to video for YouTube.',
+      'Sound design, transitions and stingers that tie each episode together.',
+      'Mixing the music and sound effects from the edit with the dialogue.',
+      'Final mix to picture, delivered at YouTube loudness.',
     ],
-    tags: ['Multi-lav', 'De-reverb', 'Mix to picture', 'Sound effects'],
+    tags: ['Multi-lav', 'De-reverb', 'Sound design', 'Mix to picture'],
     videos: [
       { id: 'dwQJQjxs_8s', title: '4 Astrologers VS Real Murder Cases' },
       { id: 'XwJHpMdrxEQ', title: 'I Tested Gen Z’s Basic Computer Skills' },
     ],
-    services: ['youtube-show-audio-post', 'audio-repair'],
+    services: ['youtube-show-audio-post', 'dialogue-editing-repair', 'sound-design-music'],
     featured: true,
   },
   {
@@ -64,7 +65,7 @@ export const work: CaseStudy[] = [
     ],
     tags: ['Wind noise', 'Multi-lav', 'Dialogue repair'],
     videos: [{ id: 'nAImeTDv4lc', title: 'Daniel Ricciardo Trips Balls with Noel Miller on Hot Laps' }],
-    services: ['audio-repair', 'youtube-show-audio-post'],
+    services: ['dialogue-editing-repair', 'youtube-show-audio-post'],
     featured: true,
   },
   {

@@ -11,8 +11,8 @@ const year = new Date().getFullYear();
     <div class="footer__about">
       <p class="footer__brand">{site.name} <span>{site.descriptor}</span></p>
       <p class="muted">
-        Remote audio editing, repair, mixing and mastering for anything with a voice in it. Shows, podcasts, narration and
-        one-off recordings.
+        Remote audio post for YouTube shows: dialogue editing and repair, the final mix and sound design. Also
+        commercials, branded content, short films and podcasts.
       </p>
       <p class="mono muted">{site.location}</p>
     </div>
@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Services">
       <h2 class="footer__heading">Services</h2>
       <ul class="footer__list">
-        {[...jobs, ...formats].map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+        {[...formats, ...jobs].map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
       </ul>
     </nav>
 

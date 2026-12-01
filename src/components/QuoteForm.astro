@@ -4,14 +4,14 @@
 import { jobs } from '../data/services';
 
 const projectTypes = [
-  'YouTube show or video series',
-  'Podcast',
-  'Guided meditation or narration',
-  'Course or training video',
-  'Audiobook',
-  'Business or one-off video',
+  'YouTube show or series',
+  'Podcast (audio or video)',
+  'Commercial or branded content',
+  'Short film',
   'Something else',
 ];
+
+const sources = ['AAF or OMF from the edit', 'Separate WAV files per mic', 'One mixed file', 'Not sure yet'];
 
 const conditions = [
   'Quiet studio or treated room',
@@ -68,7 +68,7 @@ const conditions = [
         <select id="q-service" name="service" required>
           <option value="" disabled selected>Choose one</option>
           {jobs.map((s) => <option value={s.name}>{s.name}</option>)}
-          <option value="Repair, edit, mix and master">All of it: repair, edit, mix and master</option>
+          <option value="All of the post audio">All of the post audio</option>
           <option value="Not sure">Not sure yet</option>
         </select>
       </div>
@@ -77,15 +77,15 @@ const conditions = [
       <div class="field">
         <label for="q-frequency">How often?</label>
         <select id="q-frequency" name="frequency">
-          <option>One-off project</option>
           <option>Weekly</option>
           <option>Every two weeks</option>
           <option>Monthly</option>
           <option>A full season or series</option>
+          <option>One-off project</option>
         </select>
       </div>
       <div class="field">
-        <label for="q-runtime">Length of the audio</label>
+        <label for="q-runtime">Runtime</label>
         <select id="q-runtime" name="runtime">
           <option>Under 15 minutes</option>
           <option>15–30 minutes</option>
@@ -108,9 +108,16 @@ const conditions = [
         </select>
       </div>
       <div class="field">
-        <label for="q-deadline">Deadline <span class="opt">optional</span></label>
-        <input id="q-deadline" name="deadline" type="text" placeholder="e.g. next Friday, or ongoing" />
+        <label for="q-source">What can your editor send?</label>
+        <select id="q-source" name="source">
+          {sources.map((t) => <option>{t}</option>)}
+        </select>
       </div>
+    </div>
+
+    <div class="field">
+      <label for="q-deadline">Deadline or release schedule <span class="opt">optional</span></label>
+      <input id="q-deadline" name="deadline" type="text" placeholder="e.g. first episode out on the 15th, then weekly" />
     </div>
 
     <div class="field">
@@ -129,12 +136,12 @@ const conditions = [
 
     <div class="field">
       <label for="q-sample">Link to a clip or the files <span class="opt">optional</span></label>
-      <input id="q-sample" name="sample-link" type="url" inputmode="url" placeholder="Dropbox, Drive, Frame.io" />
+      <input id="q-sample" name="sample-link" type="url" inputmode="url" placeholder="Frame.io, Dropbox, Drive" />
     </div>
 
     <div class="field">
       <label for="q-message">Anything else?</label>
-      <textarea id="q-message" name="message" rows="5" placeholder="What is going wrong with the audio, or what you want it to sound like."
+      <textarea id="q-message" name="message" rows="5" placeholder="What the show is, what is going wrong with the audio, or what you want it to sound like."
       ></textarea>
     </div>
   </fieldset>

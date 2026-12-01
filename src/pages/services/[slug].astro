@@ -29,15 +29,6 @@ const schema = [
     url: `${site.url}/services/${service.slug}/`,
     provider: { '@id': `${site.url}/#business`, '@type': 'ProfessionalService', name: site.brand, url: site.url },
     areaServed: 'Worldwide',
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        minPrice: service.priceFrom,
-        priceCurrency: 'USD',
-      },
-    },
   },
   {
     '@context': 'https://schema.org',
@@ -67,7 +58,7 @@ const schema = [
       <p class="lede">{service.intro}</p>
       <div class="page-hero__actions">
         <a class="btn btn--primary" href="/contact/">Get a quote</a>
-        <span class="price mono">From ${service.priceFrom} <span class="muted">{service.priceUnit}</span></span>
+        <span class="price mono">{service.quotedPer}</span>
       </div>
     </div>
   </section>
@@ -104,15 +95,14 @@ const schema = [
       </div>
 
       <aside class="pricing card">
-        <p class="mono muted">Starting at</p>
-        <p class="pricing__amount">${service.priceFrom}</p>
-        <p class="muted">{service.priceUnit}</p>
+        <p class="mono muted">Pricing</p>
+        <p class="pricing__amount">{service.quotedPer}</p>
         <h3>What changes the price</h3>
         <ul class="factor-list">
           {service.priceFactors.map((f) => <li>{f}</li>)}
         </ul>
         <p class="muted small">
-          You get one flat quote before any work starts. Typical turnaround is {site.turnaround}; rush is available.
+          You get one flat quote before any work starts. {site.schedule}
         </p>
         <a class="btn btn--primary" href="/contact/">Get a quote</a>
       </aside>
@@ -210,10 +200,10 @@ const schema = [
 
   .pricing__amount {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6vw, 3.75rem);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
     font-weight: 650;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
   .pricing h3 {

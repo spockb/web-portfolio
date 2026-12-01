@@ -13,7 +13,7 @@ const { service, index } = Astro.props;
   <span class="service__num mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
   <h3>{service.name}</h3>
   <p class="muted">{service.short}</p>
-  <p class="service__price mono">From ${service.priceFrom} <span>{service.priceUnit}</span></p>
+  <p class="service__price mono">{service.quotedPer}</p>
   <span class="arrow-link">Details</span>
 </a>
 
@@ -44,10 +44,6 @@ const { service, index } = Astro.props;
     padding-top: 0.9rem;
     border-top: 1px solid var(--line);
     margin-top: auto;
-  }
-
-  .service__price span {
-    color: var(--muted);
   }
 
   .service p.muted {
